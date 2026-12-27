@@ -13,4 +13,7 @@
     <color name="md_surface_container_high">#FF282A2C</color>
     <color name="md_on_surface">#FFE3E3E3</color>
     <color name="md_on_surface_variant">#FFC4C7C5</color>
+    <color name="md_error">#FFF2B8B5</color>
+    <color name="md_error_container">#FF8C1D18</color>
+    <color name="md_on_error_container">#FFF9DEDC</color>
 </resources>

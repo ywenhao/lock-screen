@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.view.WindowManager;
 
 /**
  * 桌面图标入口。界面透明，能锁屏就立刻锁屏并退出；
@@ -19,30 +21,44 @@ public class LockActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private long startTime;
 
-    private final Runnable retry = new Runnable() {
+    private final Runnable attempt = new Runnable() {
         @Override
         public void run() {
-            if (LockHelper.tryLock(LockActivity.this)) {
+            // 1) 优先无障碍（保留指纹 / 人脸解锁）
+            if (LockHelper.tryAccessibilityLock()) {
                 finish();
                 return;
             }
 
-            boolean waiting = LockHelper.isAccessibilityEnabled(LockActivity.this)
-                    && System.currentTimeMillis() - startTime < MAX_WAIT_MS;
-
-            if (waiting) {
+            // 2) 无障碍已开启但服务还没连上（刚更新 / 重启 / 进程被杀）：
+            //    先只等无障碍，避免过早退回设备管理员导致下次解锁必须输密码
+            boolean waitForA11y = LockHelper.isAccessibilityEnabled(LockActivity.this)
+                    && SystemClock.uptimeMillis() - startTime < MAX_WAIT_MS;
+            if (waitForA11y) {
                 handler.postDelayed(this, RETRY_INTERVAL_MS);
-            } else {
-                openSetup();
+                return;
             }
+
+            // 3) 退回设备管理员
+            if (LockHelper.tryAdminLock(LockActivity.this)) {
+                finish();
+                return;
+            }
+
+            // 4) 都不可用：打开引导页
+            openSetup();
         }
     };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        startTime = System.currentTimeMillis();
-        retry.run();
+
+        // 透明窗口不拦截触摸，等待期间也不会"卡住"桌面
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
+
+        startTime = SystemClock.uptimeMillis();
+        attempt.run();
     }
 
     private void openSetup() {
@@ -54,7 +70,7 @@ public class LockActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        handler.removeCallbacks(retry);
+        handler.removeCallbacks(attempt);
         super.onDestroy();
     }
 }

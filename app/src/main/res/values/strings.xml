@@ -9,16 +9,19 @@
     <string name="a11y_desc">Uses the system \"Lock screen\" action. Fingerprint and face unlock keep working. It does not read anything on your screen.</string>
     <string name="a11y_enable">Turn on</string>
     <string name="a11y_manage">Manage</string>
-    <string name="a11y_restricted_hint">Switch greyed out? Android 13+ restricts apps installed from an APK. Open App info → ⋮ (top right) → \"Allow restricted settings\", then try again.</string>
-    <string name="open_app_info">Open App info</string>
+    <string name="a11y_not_running_hint">The service is turned on but not running. Tap \"Manage\", turn it off and on again. On some phones you also need to allow autostart / unrestricted battery for this app.</string>
 
     <string name="admin_title">Device admin</string>
     <string name="admin_desc">Fallback option. After locking this way, the next unlock needs your PIN, pattern or password. Deactivate it before uninstalling.</string>
     <string name="admin_enable">Activate</string>
     <string name="admin_disable">Deactivate</string>
 
+    <string name="restricted_hint">Seeing \"Restricted setting\" or a greyed-out switch? Android 13+ restricts apps installed from an APK. Try to turn it on once first, then open App info → ⋮ (top right) → \"Allow restricted settings\" and come back.</string>
+    <string name="open_app_info">Open App info</string>
+
     <string name="status_on">On</string>
     <string name="status_off">Off</string>
+    <string name="status_not_running">Not running</string>
 
     <string name="lock_now">Lock now</string>
     <string name="shortcut_settings">Settings</string>

@@ -2,6 +2,7 @@
 # 在已启动的模拟器 / 设备上自动验证：
 #   安装 → 引导页（中/英）→ 无障碍锁屏 → 设备管理员锁屏 → 界面内取消激活 → 无崩溃
 # 用法：scripts/verify_emulator.sh [apk路径] [设备序列号...]
+# 默认只在 emulator-* 上运行；无障碍设置会在退出时恢复原值，不影响已开启的其他服务。
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,8 +18,53 @@ mkdir -p "${SHOT_DIR}"
 if [ "$#" -gt 0 ]; then
     DEVICES=("$@")
 else
-    mapfile -t DEVICES < <(adb devices | awk 'NR>1 && $2=="device" {print $1}')
+    mapfile -t DEVICES < <(adb devices | awk 'NR>1 && $2=="device" && $1 ~ /^emulator-/ {print $1}')
 fi
+
+if [ "${#DEVICES[@]}" -eq 0 ]; then
+    echo "没有可用的模拟器（真机请显式传入序列号）"
+    exit 1
+fi
+
+# 记录每台设备原本开启的无障碍服务，退出时恢复
+declare -A ORIG_A11Y=()
+
+restore_a11y() {
+    for dev in "${!ORIG_A11Y[@]}"; do
+        local orig="${ORIG_A11Y[$dev]}"
+        if [ -z "$orig" ] || [ "$orig" = "null" ]; then
+            adb -s "$dev" shell settings delete secure enabled_accessibility_services >/dev/null 2>&1 || true
+        else
+            adb -s "$dev" shell settings put secure enabled_accessibility_services "$orig" >/dev/null 2>&1 || true
+        fi
+    done
+}
+trap restore_a11y EXIT
+
+# 原有服务列表去掉本应用后的值
+a11y_without_self() {
+    echo "${ORIG_A11Y[$1]}" | tr ':' '\n' | grep -v -x -e "$A11Y" -e "null" -e "" | paste -sd: - || true
+}
+
+set_a11y() {
+    local s="$1" value="$2"
+    if [ -z "$value" ]; then
+        adb -s "$s" shell settings delete secure enabled_accessibility_services >/dev/null
+    else
+        adb -s "$s" shell settings put secure enabled_accessibility_services "$value"
+    fi
+}
+
+disable_self_a11y() {
+    set_a11y "$1" "$(a11y_without_self "$1")"
+}
+
+enable_self_a11y() {
+    local others
+    others="$(a11y_without_self "$1")"
+    set_a11y "$1" "${others:+${others}:}${A11Y}"
+    adb -s "$1" shell settings put secure accessibility_enabled 1
+}
 
 fail() {
     echo "  ✗ $*"
@@ -52,8 +98,12 @@ launch_icon() {
 # 通过 uiautomator 找到控件中心点并点击
 tap_view() {
     local s="$1" res_id="$2"
-    # 先把页面滚到底部，避免控件被导航栏遮挡
-    adb -s "$s" shell input swipe 540 1600 540 400 300
+    # 先把页面滚到底部，避免控件被导航栏遮挡（坐标按屏幕尺寸计算）
+    local size w h
+    size="$(adb -s "$s" shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"
+    w="${size%x*}"
+    h="${size#*x}"
+    adb -s "$s" shell input swipe $((w / 2)) $((h * 2 / 3)) $((w / 2)) $((h / 6)) 300
     sleep 1
     adb -s "$s" shell uiautomator dump /sdcard/ui.xml >/dev/null
     local bounds
@@ -100,11 +150,14 @@ for s in "${DEVICES[@]}"; do
     sdk="$(adb -s "$s" shell getprop ro.build.version.sdk | tr -d '\r')"
     echo "== ${s}  Android ${release} (API ${sdk}) =="
 
+    ORIG_A11Y[$s]="$(adb -s "$s" shell settings get secure enabled_accessibility_services | tr -d '\r')"
+    adb -s "$s" logcat -b crash -c
+
     adb -s "$s" install -r "$APK" >/dev/null
     echo "  ✓ 安装成功"
 
-    # 复位：关闭无障碍服务；若设备管理员仍激活，则在界面内取消
-    adb -s "$s" shell settings delete secure enabled_accessibility_services >/dev/null || true
+    # 复位：关闭本应用的无障碍服务；若设备管理员仍激活，则在界面内取消
+    disable_self_a11y "$s"
     sleep 2
     if admin_active "$s"; then
         deactivate_admin_via_ui "$s"
@@ -125,8 +178,7 @@ for s in "${DEVICES[@]}"; do
     adb -s "$s" shell cmd locale set-app-locales "$PKG" --locales "" >/dev/null 2>&1 || true
 
     # 2) 无障碍方式
-    adb -s "$s" shell settings put secure enabled_accessibility_services "$A11Y"
-    adb -s "$s" shell settings put secure accessibility_enabled 1
+    enable_self_a11y "$s"
     sleep 3
     wake_and_unlock "$s"
     adb -s "$s" logcat -b main -c
@@ -134,13 +186,23 @@ for s in "${DEVICES[@]}"; do
     expect_locked "$s" "无障碍方式" "accessibility"
 
     # 3) 设备管理员方式
-    adb -s "$s" shell settings delete secure enabled_accessibility_services >/dev/null
+    disable_self_a11y "$s"
     sleep 2
     adb -s "$s" shell dpm set-active-admin --user current "$ADMIN" >/dev/null
     wake_and_unlock "$s"
     adb -s "$s" logcat -b main -c
     launch_icon "$s"
     expect_locked "$s" "设备管理员方式" "device admin"
+
+    # 3b) 两种都开启：必须优先走无障碍（保留生物识别解锁）
+    enable_self_a11y "$s"
+    sleep 3
+    wake_and_unlock "$s"
+    adb -s "$s" logcat -b main -c
+    launch_icon "$s"
+    expect_locked "$s" "两种都开启" "accessibility"
+    disable_self_a11y "$s"
+    sleep 2
 
     # 4) 已授权状态的设置页截图，然后在界面内取消激活（卸载前的正常流程）
     wake_and_unlock "$s"

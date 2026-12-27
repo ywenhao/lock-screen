@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 繁體中文（台灣、香港、澳門） -->
+<resources>
+    <string name="app_name">鎖屏</string>
+
+    <string name="setup_subtitle">只需授權一次，之後點一下主畫面圖示就能鎖定螢幕。</string>
+
+    <string name="a11y_title">無障礙服務</string>
+    <string name="badge_recommended">推薦</string>
+    <string name="a11y_desc">呼叫系統內建的「鎖定螢幕」操作，指紋和臉部解鎖照常可用。不會讀取螢幕上的任何內容。</string>
+    <string name="a11y_enable">前往開啟</string>
+    <string name="a11y_manage">管理</string>
+    <string name="a11y_not_running_hint">服務已開啟但沒有執行。請點「管理」，將它關閉後再重新開啟。部分手機還需要允許本應用程式自動啟動、電池設為「不受限制」。</string>
+
+    <string name="admin_title">裝置管理員</string>
+    <string name="admin_desc">備用方式。用它鎖定後，下次解鎖需要輸入 PIN 碼、圖案或密碼。解除安裝前請先停用。</string>
+    <string name="admin_enable">啟用</string>
+    <string name="admin_disable">停用</string>
+
+    <string name="restricted_hint">出現「受限制的設定」或開關是灰色的？Android 13 起會限制透過安裝檔安裝的應用程式。請先嘗試開啟一次，然後開啟「應用程式資訊」→ 右上角 ⋮ →「允許受限制的設定」，再回來開啟。</string>
+    <string name="open_app_info">開啟應用程式資訊</string>
+
+    <string name="status_on">已開啟</string>
+    <string name="status_off">未開啟</string>
+    <string name="status_not_running">未執行</string>
+
+    <string name="lock_now">立即鎖定</string>
+    <string name="shortcut_settings">設定</string>
+    <string name="shortcut_settings_long">鎖屏設定</string>
+    <string name="footer_hint">兩種方式開啟任一種即可；都開啟時優先使用無障礙服務。長按主畫面圖示 →「設定」可隨時回到本頁。</string>
+    <string name="toast_lock_failed">暫時無法鎖定，請先開啟上方任一種方式。</string>
+
+    <string name="accessibility_label">鎖屏</string>
+    <string name="accessibility_desc">允許「鎖屏」一鍵鎖定手機螢幕。不會監聽你的操作，也不會讀取螢幕內容。</string>
+
+    <string name="admin_description">允許「鎖屏」關閉並鎖定螢幕。</string>
+    <string name="admin_explanation">啟用後，「鎖屏」即可一鍵鎖定螢幕。</string>
+</resources>

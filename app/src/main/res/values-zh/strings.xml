@@ -9,16 +9,19 @@
     <string name="a11y_desc">调用系统自带的「锁定屏幕」操作，指纹和人脸解锁照常可用。不会读取屏幕上的任何内容。</string>
     <string name="a11y_enable">去开启</string>
     <string name="a11y_manage">管理</string>
-    <string name="a11y_restricted_hint">开关是灰色的？Android 13 起会限制通过安装包安装的应用：打开「应用信息」→ 右上角 ⋮ →「允许受限制的设置」，再回来开启。</string>
-    <string name="open_app_info">打开应用信息</string>
+    <string name="a11y_not_running_hint">服务已开启但没有运行。请点「管理」，把它关闭后再重新开启。部分手机还需要允许本应用自启动、电池设为「无限制」。</string>
 
     <string name="admin_title">设备管理员</string>
     <string name="admin_desc">备用方式。用它锁屏后，下次解锁需要输入 PIN、图案或密码。卸载前请先取消激活。</string>
     <string name="admin_enable">激活</string>
     <string name="admin_disable">取消激活</string>
 
+    <string name="restricted_hint">提示「受限制的设置」或开关是灰色的？Android 13 起会限制通过安装包安装的应用。请先尝试开启一次，然后打开「应用信息」→ 右上角 ⋮ →「允许受限制的设置」，再回来开启。</string>
+    <string name="open_app_info">打开应用信息</string>
+
     <string name="status_on">已开启</string>
     <string name="status_off">未开启</string>
+    <string name="status_not_running">未运行</string>
 
     <string name="lock_now">立即锁屏</string>
     <string name="shortcut_settings">设置</string>

@@ -57,22 +57,32 @@ final class LockHelper {
      * @return 是否已成功发起锁屏
      */
     static boolean tryLock(Context context) {
+        return tryAccessibilityLock() || tryAdminLock(context);
+    }
+
+    /** 通过无障碍服务锁屏；服务未连接时返回 false。 */
+    static boolean tryAccessibilityLock() {
         LockAccessibilityService service = LockAccessibilityService.getInstance();
         if (service != null && service.lockScreen()) {
             Log.i(TAG, "locked via accessibility");
             return true;
         }
-
-        DevicePolicyManager dpm = context.getSystemService(DevicePolicyManager.class);
-        if (dpm != null && dpm.isAdminActive(adminComponent(context))) {
-            try {
-                dpm.lockNow();
-                Log.i(TAG, "locked via device admin");
-                return true;
-            } catch (SecurityException ignored) {
-                return false;
-            }
-        }
         return false;
+    }
+
+    /** 通过设备管理员锁屏；未激活时返回 false。 */
+    static boolean tryAdminLock(Context context) {
+        DevicePolicyManager dpm = context.getSystemService(DevicePolicyManager.class);
+        if (dpm == null || !dpm.isAdminActive(adminComponent(context))) {
+            return false;
+        }
+
+        try {
+            dpm.lockNow();
+            Log.i(TAG, "locked via device admin");
+            return true;
+        } catch (SecurityException ignored) {
+            return false;
+        }
     }
 }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">锁屏</string>
+
+    <string name="setup_subtitle">只需授权一次，之后点一下桌面图标就能锁屏。</string>
+
+    <string name="a11y_title">无障碍服务</string>
+    <string name="badge_recommended">推荐</string>
+    <string name="a11y_desc">调用系统自带的「锁定屏幕」操作，指纹和人脸解锁照常可用。不会读取屏幕上的任何内容。</string>
+    <string name="a11y_enable">去开启</string>
+    <string name="a11y_manage">管理</string>
+    <string name="a11y_restricted_hint">开关是灰色的？Android 13 起会限制通过安装包安装的应用：打开「应用信息」→ 右上角 ⋮ →「允许受限制的设置」，再回来开启。</string>
+    <string name="open_app_info">打开应用信息</string>
+
+    <string name="admin_title">设备管理员</string>
+    <string name="admin_desc">备用方式。用它锁屏后，下次解锁需要输入 PIN、图案或密码。卸载前请先取消激活。</string>
+    <string name="admin_enable">激活</string>
+    <string name="admin_disable">取消激活</string>
+
+    <string name="status_on">已开启</string>
+    <string name="status_off">未开启</string>
+
+    <string name="lock_now">立即锁屏</string>
+    <string name="shortcut_settings">设置</string>
+    <string name="shortcut_settings_long">锁屏设置</string>
+    <string name="footer_hint">两种方式开启任意一种即可；都开启时优先使用无障碍服务。长按桌面图标 →「设置」可随时回到本页。</string>
+    <string name="toast_lock_failed">暂时无法锁屏，请先开启上面任意一种方式。</string>
+
+    <string name="accessibility_label">锁屏</string>
+    <string name="accessibility_desc">允许「锁屏」一键锁定手机屏幕。不会监听你的操作，也不会读取屏幕内容。</string>
+
+    <string name="admin_description">允许「锁屏」关闭并锁定屏幕。</string>
+    <string name="admin_explanation">激活后，「锁屏」即可一键锁定屏幕。</string>
+</resources>

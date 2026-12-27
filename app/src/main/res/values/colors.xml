@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 启动图标（静态色，跟随 Google 蓝色调；主题图标由 monochrome 图层适配） -->
+    <color name="icon_background">#FFD3E3FD</color>
+    <color name="icon_shape">#FF0B57D0</color>
+    <color name="icon_glyph">#FFFFFFFF</color>
+
+    <!-- Material 3 基础色（Android 12 以下使用；12+ 见 values-v31 动态取色） -->
+    <color name="md_primary">#FF0B57D0</color>
+    <color name="md_on_primary">#FFFFFFFF</color>
+    <color name="md_primary_container">#FFD3E3FD</color>
+    <color name="md_on_primary_container">#FF041E49</color>
+    <color name="md_secondary_container">#FFC2E7FF</color>
+    <color name="md_on_secondary_container">#FF001D35</color>
+    <color name="md_tertiary_container">#FFC4EED0</color>
+    <color name="md_on_tertiary_container">#FF072711</color>
+    <color name="md_surface">#FFF8FAFD</color>
+    <color name="md_surface_container">#FFE9EEF6</color>
+    <color name="md_surface_container_high">#FFDDE3EA</color>
+    <color name="md_on_surface">#FF1F1F1F</color>
+    <color name="md_on_surface_variant">#FF444746</color>
+
+    <color name="hero_shape">@color/md_primary</color>
+    <color name="hero_glyph">@color/md_on_primary</color>
+</resources>

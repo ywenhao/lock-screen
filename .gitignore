@@ -1,0 +1,16 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# 签名文件不入库 / signing secrets are never committed
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+dist/

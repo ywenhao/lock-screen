@@ -47,7 +47,13 @@ To check the status or deactivate device admin, **long-press the icon and select
 
 ## FAQ
 
-- **Why does the setup screen say “Not running”?** The accessibility service is enabled, but battery optimization may have stopped it. Tap **Manage**, then turn the service off and back on. On Xiaomi, OPPO, and vivo phones, you may also need to allow autostart and set battery usage to **Unrestricted**.
+- **Why does one-tap locking stop working after I clear recent apps?** Long-press the icon, select **Settings**, and check **Accessibility service**.
+  - **Off** — Tap **Turn on** and enable Lock Screen again in Android’s accessibility settings. [Android requires you to enable the service yourself](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#lifecycle).
+  - **Not running** — Access is still enabled, but the service hasn’t connected. Wait a moment and try again. If it still fails, tap **Manage** and turn the service off and back on.
+  - If this keeps happening, try excluding Lock Screen from cleanup, allowing autostart, or setting battery usage to **Unrestricted** where available. You can also enable **Device admin** as a fallback. When it locks the screen, the next unlock requires your PIN, pattern, or password.
+
+  Background cleanup varies by device. On Android 15 and 16 emulators, locking still worked after swiping away Lock Screen or tapping **Clear all**. Tapping **Force stop** in App info disabled the service on both.
+
 - **Why does Android ask for full control of my device?** Android shows this warning for accessibility services. Lock Screen only uses the system lock action. It receives no accessibility events and reads no window content.
 - **What if I use Advanced Protection on Android 16?** Use device admin. Advanced Protection blocks accessibility services that aren’t classified as accessibility tools.
 

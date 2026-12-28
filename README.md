@@ -52,7 +52,9 @@ To check the status or deactivate device admin, **long-press the icon and select
   - **Not running** — Access is still enabled, but the service hasn’t connected. Wait a moment and try again. If it still fails, tap **Manage** and turn the service off and back on.
   - If this keeps happening, try excluding Lock Screen from cleanup, allowing autostart, or setting battery usage to **Unrestricted** where available. You can also enable **Device admin** as a fallback. When it locks the screen, the next unlock requires your PIN, pattern, or password.
 
-  Background cleanup varies by device. On Android 15 and 16 emulators, locking still worked after swiping away Lock Screen or tapping **Clear all**. Tapping **Force stop** in App info disabled the service on both.
+  On an **HONOR X30 (MagicOS 7.1, Android 13)** running Lock Screen v1.0.1, swiping away the setup card caused the system to force-stop the app and disable its accessibility service. After setup, use Back or Home and leave the card in Recents.
+
+  On Android 15 and 16 emulators, locking still worked after swiping away Lock Screen or tapping **Clear all**. Tapping **Force stop** in App info disabled the service on both.
 
 - **Why does Android ask for full control of my device?** Android shows this warning for accessibility services. Lock Screen only uses the system lock action. It receives no accessibility events and reads no window content.
 - **What if I use Advanced Protection on Android 16?** Use device admin. Advanced Protection blocks accessibility services that aren’t classified as accessibility tools.

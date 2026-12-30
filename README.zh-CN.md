@@ -11,7 +11,7 @@
 - 🔒 点图标即锁屏，界面透明、无动画、不留后台记录
 - 🌏 简体中文 / 繁體中文 / English 自动适配（跟随系统语言，也支持 Android 13+ 单独设置应用语言）
 - 🎨 Material 3 Expressive 风格图标（Cookie 形状 + Material Symbols 锁），支持 Android 13+ 主题图标；设置页在 Android 12+ 跟随壁纸动态取色，支持深色模式
-- 📦 极小：约 40 KB，纯 Java、无任何第三方依赖、无网络权限、不收集任何数据
+- 📦 仅使用 Android 框架和 Kotlin 标准库，无网络权限，不收集任何数据
 - ✅ 已在 Android 15（API 35）和 Android 16（API 36）模拟器上自动化验证，并实测了「从文件管理器安装 → 解除受限设置 → 开启」的完整流程
 
 ## 截图
@@ -100,7 +100,7 @@ scripts/verify_emulator.sh app.apk emulator-5554
 
 ## 关于 arm64-v8a
 
-本应用是纯 Java 实现，不含任何原生库（`.so`），所以同一个 APK 既能装在 ARMv8 手机上，也能直接装在电脑上的 x86_64 安卓模拟器里。构建脚本已设置 `abiFilters = arm64-v8a`，发布包按 arm64-v8a 命名。
+本应用是纯 Kotlin 实现，不含任何原生库（`.so`），所以同一个 APK 既能装在 ARMv8 手机上，也能直接装在电脑上的 x86_64 安卓模拟器里。构建脚本已设置 `abiFilters = arm64-v8a`，发布包按 arm64-v8a 命名。
 
 ## 隐私
 

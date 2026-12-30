@@ -41,7 +41,7 @@ android {
         versionCode = 2
         versionName = "1.0.1"
 
-        // 只发布 arm64-v8a（本应用为纯 Java，无原生库）
+        // 只发布 arm64-v8a（本应用为纯 Kotlin，无原生库）
         ndk {
             abiFilters += listOf("arm64-v8a")
         }

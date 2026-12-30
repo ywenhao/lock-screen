@@ -11,7 +11,7 @@
 - 🔒 Locks instantly with no visible window, animation, or entry in Recents.
 - 🌏 Supports English, Simplified Chinese, and Traditional Chinese. The app follows your system language, or you can choose a different language for it on Android 13 and later.
 - 🎨 The Material 3 Expressive icon pairs a cookie shape with a Material Symbols lock and supports themed icons on Android 13 and later. The setup screen supports dark mode and uses colors from your wallpaper on Android 12 and later.
-- 📦 About 40 KB, written in Java with no third-party dependencies. The app requests no network permission and collects no data.
+- 📦 Written in Kotlin using the Android framework and Kotlin standard library. The app requests no network permission and collects no data.
 - ✅ Passed automated checks on Android 15 (API 35) and Android 16 (API 36) emulators. Tests also covered installing the APK from a file manager, allowing restricted settings, and enabling accessibility.
 
 ## Screenshots
@@ -100,7 +100,7 @@ By default, the script only runs on `emulator-*` devices. Pass a physical device
 
 ## About arm64-v8a
 
-The app is pure Java with no native libraries (`.so`), so the same APK runs on ARMv8 phones and x86_64 emulators. The build sets `abiFilters` to `arm64-v8a` and the release APK uses that name.
+The app is pure Kotlin with no native libraries (`.so`), so the same APK runs on ARMv8 phones and x86_64 emulators. The build sets `abiFilters` to `arm64-v8a` and the release APK uses that name.
 
 ## Privacy
 
